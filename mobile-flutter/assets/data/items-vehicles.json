@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "items": [
+    { "id": "apple_bundle", "name": "Orchard Apples", "category": "food", "price": 8, "hunger": 26, "thirst": 8, "health": 4, "energy": 2, "giftAffinity": 8, "desc": "Crisp local apples from Oakhaven Farms." },
+    { "id": "diner_burger", "name": "Alder Melt Meal", "category": "food", "price": 18, "hunger": 58, "thirst": 12, "health": 8, "energy": 6, "giftAffinity": 12, "desc": "Hot skillet melt and seasoned fries." },
+    { "id": "fresh_coffee", "name": "Corner Roast Coffee", "category": "drink", "price": 6, "hunger": 4, "thirst": 22, "health": 0, "energy": 24, "giftAffinity": 10, "desc": "Warm espresso roast to sharpen focus." },
+    { "id": "spring_water", "name": "Spring Water", "category": "drink", "price": 5, "hunger": 0, "thirst": 45, "health": 2, "energy": 4, "giftAffinity": 4, "desc": "Cool valley mineral water." },
+    { "id": "medkit", "name": "Clinic First-Aid Kit", "category": "medical", "price": 32, "hunger": 0, "thirst": 0, "health": 60, "energy": 8, "giftAffinity": 14, "desc": "Bandages, antiseptic, and pain relief." },
+    { "id": "flower_bouquet", "name": "Cedar Park Bouquet", "category": "gift", "price": 22, "hunger": 0, "thirst": 0, "health": 0, "energy": 0, "giftAffinity": 22, "desc": "Fresh wildflowers wrapped in twine." },
+    { "id": "baked_loaf", "name": "Warm Sourdough Loaf", "category": "gift", "price": 14, "hunger": 30, "thirst": 0, "health": 4, "energy": 4, "giftAffinity": 16, "desc": "Loved across Maple Terrace and Oakhaven." },
+    { "id": "vintage_book", "name": "Valley History Book", "category": "gift", "price": 30, "hunger": 0, "thirst": 0, "health": 0, "energy": 0, "giftAffinity": 26, "desc": "An out-of-print chronicle of Alderbrook." }
+  ],
+  "shops": [
+    { "id": "shop_diner", "name": "Alder Diner Counter", "items": ["diner_burger", "fresh_coffee", "spring_water", "baked_loaf"] },
+    { "id": "shop_market", "name": "Harbor Market", "items": ["apple_bundle", "spring_water", "baked_loaf", "flower_bouquet", "vintage_book", "medkit"] },
+    { "id": "shop_clinic", "name": "Alderbrook Clinic", "items": ["medkit", "spring_water"] }
+  ],
+  "jobs": [
+    { "id": "job_market", "name": "Market Crate Delivery", "pay": 55, "energyCost": 14, "hungerCost": 10, "thirstCost": 12, "durationMin": 45, "skill": "workcraft", "xp": 18, "npcOwnerId": "rohan" },
+    { "id": "job_diner", "name": "Diner Order Shift", "pay": 48, "energyCost": 12, "hungerCost": 6, "thirstCost": 10, "durationMin": 40, "skill": "charisma", "xp": 16, "npcOwnerId": "nina" },
+    { "id": "job_clinic", "name": "Clinic Supply Run", "pay": 65, "energyCost": 16, "hungerCost": 10, "thirstCost": 12, "durationMin": 50, "skill": "athletics", "xp": 20, "npcOwnerId": "dr_meera" },
+    { "id": "job_farm", "name": "Farm Produce Haul", "pay": 72, "energyCost": 18, "hungerCost": 14, "thirstCost": 16, "durationMin": 60, "skill": "driving", "xp": 22, "npcOwnerId": "sam" }
+  ],
+  "homeUpgrades": [
+    { "id": "upgrade_bed", "name": "Plush Linen Bed", "price": 120, "effect": "Restores 100% energy and extra health when sleeping." },
+    { "id": "upgrade_plants", "name": "Indoor Fern & Herbs", "price": 75, "effect": "Brightens home and boosts morning energy." },
+    { "id": "upgrade_bookshelf", "name": "Oak Bookshelf", "price": 95, "effect": "Doubles Charisma XP bonus after resting." },
+    { "id": "upgrade_lights", "name": "Warm Porch Lanterns", "price": 60, "effect": "Welcoming evening lighting at 14 Maple." }
+  ],
+  "vehicles": [
+    { "id": "alder_sedan", "name": "Alder Touring Sedan", "length": 4.4, "width": 1.9, "height": 1.48, "maxSpeed": 22, "accel": 12, "brake": 18, "turnRate": 2.2, "price": 0 },
+    { "id": "ridge_pickup", "name": "Ridge Utility Pickup", "length": 4.9, "width": 2.05, "height": 1.78, "maxSpeed": 19, "accel": 10, "brake": 15, "turnRate": 1.95, "price": 260 },
+    { "id": "city_compact", "name": "Metro Compact Hatch", "length": 3.7, "width": 1.78, "height": 1.45, "maxSpeed": 24, "accel": 14, "brake": 20, "turnRate": 2.6, "price": 190 },
+    { "id": "city_bus", "name": "Alder Transit Bus", "length": 8.6, "width": 2.45, "height": 2.9, "maxSpeed": 13, "accel": 6, "brake": 10, "turnRate": 1.1, "price": 9999 }
+  ],
+  "paintColors": [
+    { "name": "Pine Slate", "hex": "#2f5d62" },
+    { "name": "Oxblood", "hex": "#7f332c" },
+    { "name": "Ochre", "hex": "#c9973e" },
+    { "name": "Midnight", "hex": "#1d2d44" },
+    { "name": "Silver Birch", "hex": "#9aa4ad" },
+    { "name": "Moss", "hex": "#4b6b4d" }
+  ],
+  "clothingSwatches": {
+    "skinTones": ["#f1c9a5", "#dfa97f", "#c68658", "#a4643f", "#7d492d", "#553120"],
+    "hairColors": ["#1c1917", "#3f2e21", "#6b4423", "#9b6b3e", "#c9a46c", "#7f2d27", "#8e8e93"],
+    "jacketColors": ["#2c4c7c", "#3a5a40", "#7a3e31", "#343a40", "#6c584c", "#5e548e", "#b56576"],
+    "shirtColors": ["#f4efe6", "#cbd5e1", "#e9c46a", "#a8dadc", "#d8e2dc", "#e29578"],
+    "pantsColors": ["#2f3640", "#495057", "#3b4d61", "#5c4b3c", "#3e4b3c"]
+  }
+}

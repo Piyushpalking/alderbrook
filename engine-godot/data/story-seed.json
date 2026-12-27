@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "1.0.0",
+  "storyTitle": "The Alderbrook Ripple",
+  "arcs": [
+    {
+      "id": "clinic_vote",
+      "title": "The Clinic Funding Vote",
+      "summary": "Alderbrook Clinic needs backing before the Day 4 council vote or Alderman Cross redirects the budget to Plaza redevelopment.",
+      "deadlineDay": 4,
+      "deadlineHour": 18,
+      "keyNpcs": ["maya", "dr_meera", "victor"],
+      "stages": [
+        { "id": "open", "label": "Listen to Dr. Meera or Victor, or cast your backing at Alderwood Plaza." },
+        { "id": "backed_clinic", "label": "You rallied public support to save Alderbrook Clinic." },
+        { "id": "backed_plaza", "label": "You backed Victor Cross's commercial expansion over the clinic." },
+        { "id": "missed_compromise", "label": "You stayed out of it; the town passed a strained partial-hours compromise." }
+      ]
+    },
+    {
+      "id": "boathouse_ledger",
+      "title": "The Boathouse Ledger",
+      "summary": "Rumors swirl about a missing dock-fund ledger hidden along Alder Creek Lake. Find it before Day 5 evening.",
+      "deadlineDay": 5,
+      "deadlineHour": 20,
+      "keyNpcs": ["claire", "victor", "owen"],
+      "stages": [
+        { "id": "open", "label": "Search the Abandoned Boathouse east of Oakhaven Farms." },
+        { "id": "clue_found", "label": "Ledger found! Bring it to Claire (expose), Officer Hale (law), or Victor (deal)." },
+        { "id": "exposed", "label": "You exposed the ledger to the press and law—Alderbrook erupted in truth." },
+        { "id": "suppressed", "label": "You traded the ledger back to Victor for hush money and favor." },
+        { "id": "missed_lost", "label": "The deadline passed and high creek waters ruined the trail." }
+      ]
+    },
+    {
+      "id": "two_families",
+      "title": "Two Families Divided",
+      "summary": "Rohan Patel and Sam Holloway haven't spoken since a ruined spring harvest. Mend the rift or pick a side before Day 6.",
+      "deadlineDay": 6,
+      "deadlineHour": 19,
+      "keyNpcs": ["rohan", "sam", "priya", "hannah"],
+      "stages": [
+        { "id": "open", "label": "Speak with Rohan at Harbor Market and Sam at Oakhaven Farms." },
+        { "id": "reconciled", "label": "You brokered a handshake between Harbor Market and Oakhaven Farms." },
+        { "id": "sided_market", "label": "You backed Rohan, sharpening Sam's resentment." },
+        { "id": "sided_farm", "label": "You backed Sam, cooling ties with Harbor Market." },
+        { "id": "missed_frozen", "label": "The harvest passed in silence; the feud hardened for another season." }
+      ]
+    },
+    {
+      "id": "officers_dilemma",
+      "title": "The Precinct Dilemma",
+      "summary": "Sergeant Hale watches how Alderbrook treats law and honesty. Your reputation shapes the precinct's stance by Day 7.",
+      "deadlineDay": 7,
+      "deadlineHour": 18,
+      "keyNpcs": ["officer_hale", "deputy_kerr"],
+      "stages": [
+        { "id": "open", "label": "Build trust with the precinct or keep your distance from Civic Precinct." },
+        { "id": "trusted_ally", "label": "The precinct stands firmly with fair citizens and transparent law." },
+        { "id": "strained_law", "label": "Repeated offenses or hostility strained police trust across town." },
+        { "id": "missed_neutral", "label": "Hale kept the precinct steady on his own, cautious of everyone." }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "heart_of_alderbrook",
+      "title": "Heart of Alderbrook",
+      "summary": "You saved the clinic, healed the market–farm divide, and earned the deep trust of your neighbors. Alderbrook feels like home.",
+      "epilogue": "Neighbors greet you by name on Maple Terrace. Maya opens a greenhouse behind the clinic, and Rohan and Sam share coffee every Sunday at the diner."
+    },
+    {
+      "id": "truth_above_all",
+      "title": "Truth Above All",
+      "summary": "You exposed the Boathouse Ledger and stood with justice, forcing real accountability at City Hall.",
+      "epilogue": "Claire's front-page story reshaped the valley. Officer Hale walks with lighter shoulders, and Deputy Kerr decided to stay."
+    },
+    {
+      "id": "self_made_tycoon",
+      "title": "The Self-Made Hustler",
+      "summary": "Cash, deals, and sharp ambition carried you ahead—even if a few old friendships chilled along the way.",
+      "epilogue": "Alderwood Plaza lights gleam over downtown. People respect your hustle, though whispers follow whenever you walk into Alder Diner."
+    },
+    {
+      "id": "persona_non_grata",
+      "title": "Persona Non Grata",
+      "summary": "Broken trust, unresolved grudges, and gossip turned Alderbrook cold. Doors stay shut when you knock.",
+      "epilogue": "Even strangers step aside when they recognize your face. Only time, humility, and real amends could ever win this valley back."
+    },
+    {
+      "id": "quiet_homestead",
+      "title": "The Quiet Homestead",
+      "summary": "You lived life on your own rhythm—quiet mornings, honest work, and gentle evenings beneath the cedars.",
+      "epilogue": "Alderbrook kept turning around you, imperfect and alive. The porch light at 14 Maple stays warm whenever you come home."
+    }
+  ]
+}

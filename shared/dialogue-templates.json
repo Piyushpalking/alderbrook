@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0.0",
+  "greetings": {
+    "warm": {
+      "Close Friend": ["Oh, hey! Always makes my day running into you.", "There's my favorite neighbor. How are you holding up?"],
+      "Trusted": ["Hey there—good to see a friendly face.", "Always glad to chat with you. What's on your mind?"],
+      "Acquaintance": ["Hi! Hope your day in Alderbrook is treating you well.", "Oh hello! Nice seeing you around again."],
+      "Stranger": ["Hey there! Haven't really chatted yet—nice to meet you.", "Welcome around! Lovely neighborhood when it's calm."],
+      "Wary": ["Oh... hi. I'm trying to give you the benefit of the doubt.", "Look, I remember what happened, so let's keep things respectful."],
+      "Hostile": ["Please just step back. I don't want trouble today.", "After what you did? I'm not in the mood for small talk."]
+    },
+    "formal": {
+      "Close Friend": ["Good to see you, my friend. You've earned real respect here.", "Always a pleasure. What can we accomplish today?"],
+      "Trusted": ["Hello. Glad to speak with someone reliable.", "Good day. I trust you're keeping well?"],
+      "Acquaintance": ["Good day. Busy afternoon around town.", "Hello again. What brings you over?"],
+      "Stranger": ["Good day. I don't believe we've been properly introduced.", "Hello. State your business plainly, please."],
+      "Wary": ["I'm watching closely. Don't mistake politeness for forgetfulness.", "Let's keep this brief and civil."],
+      "Hostile": ["You have a lot of nerve approaching me.", "Keep your distance, or we will have a serious problem."]
+    },
+    "blunt": {
+      "Close Friend": ["Well look who showed up. You're alright in my book.", "Hey! Good timing—always glad to talk straight with you."],
+      "Trusted": ["Hey. Good seeing someone who actually pulls their weight.", "What's the word today?"],
+      "Acquaintance": ["Oh, hey. Keeping busy?", "Yeah? What do you need?"],
+      "Stranger": ["Yeah? Don't think I know you yet.", "New face. Hope you're not like the loudmouths downtown."],
+      "Wary": ["Speak quick. I don't forget easy.", "You've got some nerve strolling up after last time."],
+      "Hostile": ["Beat it. I'm not forgetting what you pulled.", "You really wanna push your luck with me again?"]
+    },
+    "timid": {
+      "Close Friend": ["Hi... oh, I'm so relieved it's you!", "Hey! You always make this town feel a little safer."],
+      "Trusted": ["Oh, hello! It's really nice talking to you.", "Hi there—glad you stopped by."],
+      "Acquaintance": ["Oh! Hi... how is your day going?", "Hello again. Sorry, you caught me thinking."],
+      "Stranger": ["Um, hello? Did you need something?", "Oh—hi. I'm a little shy, sorry."],
+      "Wary": ["P-please don't get too close... I heard about what happened.", "Oh. I... I'd rather keep this short, okay?"],
+      "Hostile": ["Please leave me alone! I'm still shaken from before.", "Stay back! I don't want to talk to you."]
+    },
+    "guarded": {
+      "Close Friend": ["Funny how few people I actually trust—you're one of them.", "Good to see you. Got a quiet minute?"],
+      "Trusted": ["Hey. You've been straight with me so far, I appreciate it.", "Glad you stopped by. What have you noticed lately?"],
+      "Acquaintance": ["Oh, it's you. Anything interesting going around?", "Hey. Just observing the usual patterns."],
+      "Stranger": ["Who's asking? I'm selective about who I chat with.", "New in town, or just keeping quiet?"],
+      "Wary": ["Careful how you talk to me. Word travels fast in Alderbrook.", "I haven't forgotten. Give me a good reason to listen."],
+      "Hostile": ["Save the act. I know exactly who you are.", "Walk away. We have nothing left to discuss."]
+    },
+    "dramatic": {
+      "Close Friend": ["Darling, THANK goodness—my day just got ten times better!", "Oh, there you are! Wait until I tell you what's buzzing today."],
+      "Trusted": ["Well hello! Alderbrook wouldn't be half as lively without you.", "Good to see you! You always show up right when things get interesting."],
+      "Acquaintance": ["Hey! Out soaking up the town air?", "Oh, hello again! Need a scoop or just a smile?"],
+      "Stranger": ["Ooo, a fresh face! Hope you like lively neighborhoods.", "Hey there, stranger—welcome to the heart of the valley."],
+      "Wary": ["Whoa, slow down. People have been talking about you, you know.", "I'm smiling, sure, but I haven't forgotten what happened."],
+      "Hostile": ["Unbelievable—you just waltz right back over here?", "Oh no, don't even start. Everyone heard what you pulled."]
+    }
+  },
+  "memoryLines": {
+    "punch_direct": "I still can't believe you swung at me {when}. That wasn't okay.",
+    "bump_direct": "You ran straight into me {when}. Please watch where you're going.",
+    "insult_direct": "I still remember what you said to me {when}. It stung.",
+    "threat_direct": "You threatened me {when}. I don't take that lightly.",
+    "vehicle_hit_direct": "Your vehicle clipped me {when}! You could've really hurt someone.",
+    "gossip_bad": "Actually, {source} told me about what you did to {target}. People notice things here.",
+    "gossip_good": "{source} mentioned you've been treating folks really decently around town.",
+    "gift_good": "I still appreciate that {context} you gave me. That meant a lot.",
+    "help_good": "Thanks again for stepping up when I needed a hand.",
+    "apology_accepted": "Alright... I hear you. I'm willing to move past it—just mean it.",
+    "apology_rejected": "Sorry doesn't erase it that fast. Prove it over time."
+  },
+  "weatherRemarks": {
+    "rain": "Rain's really coming down—good thing the eaves keep us dry.",
+    "storm": "Listen to that thunder. Wild storm rolling over Cedar Ridge.",
+    "fog": "Fog's so thick off the creek you can barely see the ridge.",
+    "cloudy": "Gray sky today, feels like weather's shifting.",
+    "clear": "Beautiful clear sky over Alderbrook today."
+  },
+  "rumorLines": [
+    "People at the diner say Alderman Cross has been nervous ever since the dock ledger went missing.",
+    "Dr. Meera's running out of time before the Day 4 clinic vote. Folks are choosing sides fast.",
+    "Rohan and Sam haven't really talked since that ruined spring shipment. Shame—their sisters miss the peace.",
+    "If you wander east past Oakhaven Farms, there's an old boathouse sitting crooked on Alder Creek Lake.",
+    "Old Arthur loves talking about the Ridge Observatory if you catch him by Mirror Pond.",
+    "Word is someone painted a hidden mural inside the storm culvert under the north highway."
+  ]
+}

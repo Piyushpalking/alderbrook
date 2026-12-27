@@ -1,0 +1,491 @@
+{
+  "schemaVersion": "1.0.0",
+  "worldName": "Alderbrook",
+  "size": 560,
+  "halfSize": 280,
+  "spawnAnchor": {
+    "districtId": "residential",
+    "buildingId": null,
+    "anchorId": "player_porch",
+    "pos": { "x": -96, "y": 0, "z": 112 }
+  },
+  "districts": [
+    { "id": "residential", "name": "Maple Terrace", "kind": "residential", "center": { "x": -110, "z": 100 }, "radius": 78, "color": "#8cb369", "ambience": "neighborhood" },
+    { "id": "commercial", "name": "Alder Row", "kind": "commercial", "center": { "x": 18, "z": -18 }, "radius": 72, "color": "#6d7f91", "ambience": "city" },
+    { "id": "market", "name": "Harbor Market", "kind": "market", "center": { "x": 106, "z": 28 }, "radius": 52, "color": "#e09f3e", "ambience": "market" },
+    { "id": "diner_block", "name": "Diner Square", "kind": "restaurant", "center": { "x": -22, "z": 48 }, "radius": 38, "color": "#d96b43", "ambience": "city" },
+    { "id": "clinic_district", "name": "Clinic Grounds", "kind": "hospital", "center": { "x": 92, "z": -92 }, "radius": 46, "color": "#4ea8de", "ambience": "city" },
+    { "id": "police_block", "name": "Civic Precinct", "kind": "police", "center": { "x": -94, "z": -84 }, "radius": 44, "color": "#3d5a80", "ambience": "city" },
+    { "id": "campus", "name": "Alderbrook College", "kind": "school", "center": { "x": -116, "z": 2 }, "radius": 58, "color": "#bc6c25", "ambience": "campus" },
+    { "id": "park", "name": "Central Park", "kind": "park", "center": { "x": 14, "z": 108 }, "radius": 68, "color": "#52b788", "ambience": "park" },
+    { "id": "highway", "name": "Perimeter Loop", "kind": "highway", "center": { "x": 0, "z": -186 }, "radius": 240, "color": "#495057", "ambience": "traffic" },
+    { "id": "village", "name": "Oakhaven Farms", "kind": "countryside", "center": { "x": 168, "z": 142 }, "radius": 84, "color": "#a7c957", "ambience": "countryside" },
+    { "id": "offices", "name": "Alderwood Plaza", "kind": "office", "center": { "x": 12, "z": -112 }, "radius": 46, "color": "#5c6b73", "ambience": "city" },
+    { "id": "hidden_wilds", "name": "Cedar Ridge", "kind": "wilderness", "center": { "x": -186, "z": -158 }, "radius": 72, "color": "#3a5a40", "ambience": "countryside" }
+  ],
+  "roads": [
+    { "id": "main_ew", "axis": "x", "pos": 0, "from": -190, "to": 190, "width": 14, "kind": "avenue", "lanes": 2 },
+    { "id": "north_ew", "axis": "x", "pos": -70, "from": -190, "to": 190, "width": 12, "kind": "avenue", "lanes": 2 },
+    { "id": "south_ew", "axis": "x", "pos": 70, "from": -190, "to": 190, "width": 12, "kind": "avenue", "lanes": 2 },
+    { "id": "center_ns", "axis": "z", "pos": -56, "from": -190, "to": 190, "width": 12, "kind": "avenue", "lanes": 2 },
+    { "id": "east_ns", "axis": "z", "pos": 64, "from": -190, "to": 190, "width": 12, "kind": "avenue", "lanes": 2 },
+    { "id": "hwy_n", "axis": "x", "pos": -184, "from": -196, "to": 196, "width": 18, "kind": "highway", "lanes": 2 },
+    { "id": "hwy_s", "axis": "x", "pos": 184, "from": -196, "to": 196, "width": 18, "kind": "highway", "lanes": 2 },
+    { "id": "hwy_w", "axis": "z", "pos": -190, "from": -192, "to": 192, "width": 18, "kind": "highway", "lanes": 2 },
+    { "id": "hwy_e", "axis": "z", "pos": 190, "from": -192, "to": 192, "width": 18, "kind": "highway", "lanes": 2 }
+  ],
+  "trafficLoop": [
+    { "x": -184, "z": -177 },
+    { "x": 184, "z": -177 },
+    { "x": 184, "z": 177 },
+    { "x": -184, "z": 177 }
+  ],
+  "innerTrafficLoop": [
+    { "x": -52, "z": -66 },
+    { "x": 60, "z": -66 },
+    { "x": 60, "z": 66 },
+    { "x": -52, "z": 66 }
+  ],
+  "busStops": [
+    { "id": "stop_residential", "name": "Maple Terrace", "districtId": "residential", "pos": { "x": -96, "z": 78 }, "roadPos": { "x": -96, "z": 74 } },
+    { "id": "stop_campus", "name": "College Gate", "districtId": "campus", "pos": { "x": -116, "z": -10 }, "roadPos": { "x": -116, "z": -4 } },
+    { "id": "stop_police", "name": "Civic Precinct", "districtId": "police_block", "pos": { "x": -84, "z": -80 }, "roadPos": { "x": -84, "z": -74 } },
+    { "id": "stop_clinic", "name": "Alderbrook Clinic", "districtId": "clinic_district", "pos": { "x": 96, "z": -80 }, "roadPos": { "x": 96, "z": -74 } },
+    { "id": "stop_market", "name": "Harbor Market", "districtId": "market", "pos": { "x": 106, "z": -10 }, "roadPos": { "x": 106, "z": -4 } },
+    { "id": "stop_park", "name": "Central Park", "districtId": "park", "pos": { "x": 18, "z": 79 }, "roadPos": { "x": 18, "z": 74 } }
+  ],
+  "waterBodies": [
+    { "id": "park_pond", "name": "Mirror Pond", "districtId": "park", "shape": "ellipse", "x": 20, "z": 122, "rx": 24, "rz": 18, "level": -0.25 },
+    { "id": "countryside_river", "name": "Alder Creek Lake", "districtId": "village", "shape": "ellipse", "x": 226, "z": 80, "rx": 30, "rz": 56, "level": -0.25 }
+  ],
+  "buildings": [
+    {
+      "id": "player_home",
+      "name": "Your Cottage (14 Maple)",
+      "districtId": "residential",
+      "kind": "house",
+      "style": "cottage",
+      "enterable": true,
+      "interiorId": "int_player_home",
+      "x": -96, "z": 124, "w": 14, "d": 12, "h": 5.2, "rotY": 3.14159,
+      "wallColor": "#d8ccb8", "roofColor": "#5b4636", "trimColor": "#f4efe6",
+      "doorAnchor": { "x": -96, "z": 116.8 },
+      "signText": "14 MAPLE"
+    },
+    {
+      "id": "house_maya",
+      "name": "18 Maple Terrace",
+      "districtId": "residential",
+      "kind": "house",
+      "style": "suburban",
+      "enterable": false,
+      "x": -126, "z": 124, "w": 14, "d": 13, "h": 6.4, "rotY": 3.14159,
+      "wallColor": "#c9d4dc", "roofColor": "#3e4e5e", "trimColor": "#f8f9fa"
+    },
+    {
+      "id": "house_victor",
+      "name": "22 Maple Terrace",
+      "districtId": "residential",
+      "kind": "house",
+      "style": "brick_house",
+      "enterable": false,
+      "x": -152, "z": 124, "w": 14, "d": 12, "h": 6.2, "rotY": 3.14159,
+      "wallColor": "#9d6b53", "roofColor": "#3d312e", "trimColor": "#efe6dd"
+    },
+    {
+      "id": "house_elena",
+      "name": "9 Birch Lane",
+      "districtId": "residential",
+      "kind": "house",
+      "style": "cottage",
+      "enterable": false,
+      "x": -126, "z": 96, "w": 13, "d": 11, "h": 5.0, "rotY": 0,
+      "wallColor": "#e6d8c3", "roofColor": "#556b47", "trimColor": "#ffffff"
+    },
+    {
+      "id": "house_tomas",
+      "name": "11 Birch Lane",
+      "districtId": "residential",
+      "kind": "house",
+      "style": "suburban",
+      "enterable": false,
+      "x": -154, "z": 96, "w": 13, "d": 12, "h": 6.0, "rotY": 0,
+      "wallColor": "#b8c0b4", "roofColor": "#43464b", "trimColor": "#f5f3ef"
+    },
+    {
+      "id": "house_priya",
+      "name": "5 Willow Ct",
+      "districtId": "residential",
+      "kind": "house",
+      "style": "modern_house",
+      "enterable": false,
+      "x": -88, "z": 152, "w": 15, "d": 12, "h": 5.8, "rotY": 3.14159,
+      "wallColor": "#dad4cb", "roofColor": "#2f3437", "trimColor": "#9c6644"
+    },
+    {
+      "id": "alder_diner",
+      "name": "Alder Diner",
+      "districtId": "diner_block",
+      "kind": "restaurant",
+      "style": "diner",
+      "enterable": true,
+      "interiorId": "int_alder_diner",
+      "x": -16, "z": 42, "w": 18, "d": 13, "h": 4.8, "rotY": 0,
+      "wallColor": "#e8dfd5", "roofColor": "#b23a48", "trimColor": "#d9b99b",
+      "doorAnchor": { "x": -16, "z": 50.2 },
+      "signText": "ALDER DINER"
+    },
+    {
+      "id": "cafe_corner",
+      "name": "Roast & Crumb Café",
+      "districtId": "commercial",
+      "kind": "shop",
+      "style": "storefront",
+      "enterable": false,
+      "x": -22, "z": -34, "w": 16, "d": 14, "h": 9.5, "rotY": 0,
+      "wallColor": "#b58463", "roofColor": "#3a322d", "trimColor": "#f1eadf",
+      "signText": "ROAST & CRUMB"
+    },
+    {
+      "id": "commercial_block_a",
+      "name": "Alder Row Flats",
+      "districtId": "commercial",
+      "kind": "commercial",
+      "style": "midrise",
+      "enterable": false,
+      "x": 20, "z": -34, "w": 24, "d": 16, "h": 15.0, "rotY": 0,
+      "wallColor": "#8b9aa8", "roofColor": "#343a40", "trimColor": "#e9ecef",
+      "signText": "ALDER ROW"
+    },
+    {
+      "id": "commercial_garage",
+      "name": "Harbor Auto Garage",
+      "districtId": "commercial",
+      "kind": "garage",
+      "style": "garage",
+      "enterable": false,
+      "x": 24, "z": 36, "w": 20, "d": 16, "h": 6.2, "rotY": 3.14159,
+      "wallColor": "#7c838a", "roofColor": "#2b3035", "trimColor": "#d97706",
+      "doorAnchor": { "x": 24, "z": 26 },
+      "signText": "AUTO GARAGE"
+    },
+    {
+      "id": "general_store",
+      "name": "Harbor Market & Apparel",
+      "districtId": "market",
+      "kind": "market",
+      "style": "market_hall",
+      "enterable": true,
+      "interiorId": "int_general_store",
+      "x": 106, "z": 32, "w": 24, "d": 16, "h": 6.8, "rotY": 3.14159,
+      "wallColor": "#d8c3a5", "roofColor": "#6c584c", "trimColor": "#a98467",
+      "doorAnchor": { "x": 106, "z": 22.5 },
+      "signText": "HARBOR MARKET"
+    },
+    {
+      "id": "market_annex",
+      "name": "Craft & Bakery Row",
+      "districtId": "market",
+      "kind": "shop",
+      "style": "storefront",
+      "enterable": false,
+      "x": 138, "z": -30, "w": 20, "d": 14, "h": 8.0, "rotY": 0,
+      "wallColor": "#c9a27e", "roofColor": "#513f36", "trimColor": "#f4efe6",
+      "signText": "BAKERY & GOODS"
+    },
+    {
+      "id": "office_tower",
+      "name": "Alderwood Civic Offices",
+      "districtId": "offices",
+      "kind": "office",
+      "style": "office_tower",
+      "enterable": true,
+      "interiorId": "int_office_lobby",
+      "x": 6, "z": -118, "w": 28, "d": 20, "h": 22.0, "rotY": 0,
+      "wallColor": "#7f94a6", "roofColor": "#27333d", "trimColor": "#dde4ea",
+      "doorAnchor": { "x": 6, "z": -106.5 },
+      "signText": "ALDERWOOD PLAZA"
+    },
+    {
+      "id": "alderbrook_clinic",
+      "name": "Alderbrook Clinic",
+      "districtId": "clinic_district",
+      "kind": "hospital",
+      "style": "clinic",
+      "enterable": true,
+      "interiorId": "int_alderbrook_clinic",
+      "x": 106, "z": -108, "w": 28, "d": 18, "h": 11.2, "rotY": 0,
+      "wallColor": "#e5eaee", "roofColor": "#516170", "trimColor": "#2d9cdb",
+      "doorAnchor": { "x": 106, "z": -97.5 },
+      "signText": "ALDERBROOK CLINIC"
+    },
+    {
+      "id": "police_station",
+      "name": "Alderbrook Police Dept.",
+      "districtId": "police_block",
+      "kind": "police",
+      "style": "police",
+      "enterable": true,
+      "interiorId": "int_police_station",
+      "x": -102, "z": -106, "w": 24, "d": 18, "h": 9.0, "rotY": 0,
+      "wallColor": "#8c96a0", "roofColor": "#2c3e50", "trimColor": "#355c96",
+      "doorAnchor": { "x": -102, "z": -95.5 },
+      "signText": "POLICE STATION"
+    },
+    {
+      "id": "college_hall",
+      "name": "Alderbrook College",
+      "districtId": "campus",
+      "kind": "school",
+      "style": "campus_hall",
+      "enterable": true,
+      "interiorId": "int_college_hall",
+      "x": -118, "z": -34, "w": 32, "d": 18, "h": 12.6, "rotY": 0,
+      "wallColor": "#9d6250", "roofColor": "#3b3e42", "trimColor": "#ede4d7",
+      "doorAnchor": { "x": -118, "z": -23.5 },
+      "signText": "ALDERBROOK COLLEGE"
+    },
+    {
+      "id": "campus_library",
+      "name": "Bramwell Library",
+      "districtId": "campus",
+      "kind": "school",
+      "style": "library",
+      "enterable": false,
+      "x": -118, "z": 36, "w": 22, "d": 14, "h": 8.2, "rotY": 3.14159,
+      "wallColor": "#c8beaa", "roofColor": "#454f46", "trimColor": "#f4eee1",
+      "signText": "LIBRARY"
+    },
+    {
+      "id": "farm_barn",
+      "name": "Oakhaven Red Barn",
+      "districtId": "village",
+      "kind": "barn",
+      "style": "barn",
+      "enterable": false,
+      "x": 142, "z": 122, "w": 18, "d": 22, "h": 10.5, "rotY": 1.5708,
+      "wallColor": "#9b3b30", "roofColor": "#3f3834", "trimColor": "#f5f1e8",
+      "doorAnchor": { "x": 130, "z": 122 },
+      "signText": "OAKHAVEN FARM"
+    },
+    {
+      "id": "farm_house_1",
+      "name": "Oakhaven Farmhouse",
+      "districtId": "village",
+      "kind": "house",
+      "style": "cottage",
+      "enterable": false,
+      "x": 142, "z": 154, "w": 14, "d": 11, "h": 5.5, "rotY": -1.5708,
+      "wallColor": "#e5d5bc", "roofColor": "#4b433c", "trimColor": "#ffffff"
+    },
+    {
+      "id": "village_cottage",
+      "name": "Creek Cottage",
+      "districtId": "village",
+      "kind": "house",
+      "style": "cottage",
+      "enterable": false,
+      "x": 112, "z": 148, "w": 13, "d": 11, "h": 5.0, "rotY": 3.14159,
+      "wallColor": "#cfd3c4", "roofColor": "#53463c", "trimColor": "#f8f4ec"
+    },
+    {
+      "id": "abandoned_boathouse",
+      "name": "Abandoned Boathouse",
+      "districtId": "village",
+      "kind": "hidden",
+      "style": "boathouse",
+      "enterable": false,
+      "x": 200, "z": 126, "w": 11, "d": 9, "h": 4.4, "rotY": -1.5708,
+      "wallColor": "#6a645a", "roofColor": "#393732", "trimColor": "#4d473d",
+      "doorAnchor": { "x": 193.5, "z": 126 }
+    },
+    {
+      "id": "ridge_observatory",
+      "name": "Old Ridge Observatory",
+      "districtId": "hidden_wilds",
+      "kind": "hidden",
+      "style": "observatory",
+      "enterable": false,
+      "x": -222, "z": -146, "w": 11, "d": 11, "h": 11.0, "rotY": 0.6,
+      "wallColor": "#b8b4aa", "roofColor": "#48525c", "trimColor": "#8d8a80",
+      "doorAnchor": { "x": -215, "z": -142 }
+    }
+  ],
+  "interiors": [
+    {
+      "id": "int_player_home",
+      "name": "14 Maple Terrace — Home",
+      "buildingId": "player_home",
+      "width": 14, "depth": 12, "height": 3.8,
+      "wallColor": "#e7dfd3", "floorColor": "#8c6d52", "accentColor": "#5e7c6f",
+      "exitPos": { "x": 0, "z": 4.6 },
+      "stations": [
+        { "id": "home_bed", "label": "Sleep in Bed", "kind": "sleep", "pos": { "x": -4.2, "z": -3.0 } },
+        { "id": "home_wardrobe", "label": "Wardrobe & Style", "kind": "customize", "pos": { "x": 4.2, "z": -3.2 } },
+        { "id": "home_kitchen", "label": "Make Meal / Water", "kind": "home_food", "pos": { "x": 4.0, "z": 1.6 } }
+      ]
+    },
+    {
+      "id": "int_alder_diner",
+      "name": "Alder Diner",
+      "buildingId": "alder_diner",
+      "width": 16, "depth": 12, "height": 4.0,
+      "wallColor": "#ede4d6", "floorColor": "#56534e", "accentColor": "#b23a48",
+      "exitPos": { "x": 0, "z": 4.6 },
+      "stations": [
+        { "id": "diner_counter", "label": "Order Food & Drink", "kind": "shop", "shopId": "shop_diner", "pos": { "x": 0, "z": -2.4 } },
+        { "id": "diner_shift", "label": "Start Diner Shift", "kind": "job", "jobId": "job_diner", "pos": { "x": -4.5, "z": -1.5 } }
+      ]
+    },
+    {
+      "id": "int_general_store",
+      "name": "Harbor Market & Apparel",
+      "buildingId": "general_store",
+      "width": 18, "depth": 14, "height": 4.2,
+      "wallColor": "#e9e2d4", "floorColor": "#a89882", "accentColor": "#457b9d",
+      "exitPos": { "x": 0, "z": 5.6 },
+      "stations": [
+        { "id": "market_register", "label": "Shop Goods & Gifts", "kind": "shop", "shopId": "shop_market", "pos": { "x": 0, "z": -3.0 } },
+        { "id": "market_apparel", "label": "Try New Clothes", "kind": "customize", "pos": { "x": 5.5, "z": -1.0 } },
+        { "id": "market_job", "label": "Market Crate Job", "kind": "job", "jobId": "job_market", "pos": { "x": -5.5, "z": -1.0 } }
+      ]
+    },
+    {
+      "id": "int_alderbrook_clinic",
+      "name": "Alderbrook Clinic",
+      "buildingId": "alderbrook_clinic",
+      "width": 18, "depth": 14, "height": 4.2,
+      "wallColor": "#eef3f6", "floorColor": "#c9d4db", "accentColor": "#2d9cdb",
+      "exitPos": { "x": 0, "z": 5.6 },
+      "stations": [
+        { "id": "clinic_desk", "label": "Treatment / Medkits", "kind": "clinic", "pos": { "x": 0, "z": -2.5 } },
+        { "id": "clinic_job", "label": "Clinic Supply Run", "kind": "job", "jobId": "job_clinic", "pos": { "x": 5.2, "z": -2.0 } }
+      ]
+    },
+    {
+      "id": "int_police_station",
+      "name": "Alderbrook Police Precinct",
+      "buildingId": "police_station",
+      "width": 16, "depth": 14, "height": 4.2,
+      "wallColor": "#d7dde3", "floorColor": "#7f8a94", "accentColor": "#2c4c7c",
+      "exitPos": { "x": 0, "z": 5.6 },
+      "stations": [
+        { "id": "police_desk", "label": "Settle Fines / Report", "kind": "police_desk", "pos": { "x": 0, "z": -2.5 } }
+      ]
+    },
+    {
+      "id": "int_college_hall",
+      "name": "Alderbrook College Hall",
+      "buildingId": "college_hall",
+      "width": 18, "depth": 14, "height": 4.4,
+      "wallColor": "#e6ded0", "floorColor": "#9d7e60", "accentColor": "#7a3e31",
+      "exitPos": { "x": 0, "z": 5.6 },
+      "stations": [
+        { "id": "college_board", "label": "Town Notice Board", "kind": "notice_board", "pos": { "x": -4.0, "z": -2.5 } }
+      ]
+    },
+    {
+      "id": "int_office_lobby",
+      "name": "Alderwood Plaza Lobby",
+      "buildingId": "office_tower",
+      "width": 18, "depth": 14, "height": 4.8,
+      "wallColor": "#dde2e6", "floorColor": "#8b9299", "accentColor": "#264653",
+      "exitPos": { "x": 0, "z": 5.6 },
+      "stations": [
+        { "id": "office_desk", "label": "Council Ballot Box", "kind": "council_desk", "pos": { "x": 0, "z": -2.8 } }
+      ]
+    }
+  ],
+  "hiddenLocations": [
+    {
+      "id": "ridge_observatory",
+      "name": "Old Ridge Observatory",
+      "districtId": "hidden_wilds",
+      "pos": { "x": -215, "z": -142 },
+      "radius": 12,
+      "rewardCash": 40,
+      "description": "A weathered brass-domed lookout overlooking all of Alderbrook Valley."
+    },
+    {
+      "id": "abandoned_boathouse",
+      "name": "Abandoned Boathouse",
+      "districtId": "village",
+      "pos": { "x": 193, "z": 126 },
+      "radius": 11,
+      "rewardCash": 35,
+      "storyClue": "boathouse_ledger_found",
+      "description": "Hidden along Alder Creek Lake. Loose floorboards conceal a damp financial ledger."
+    },
+    {
+      "id": "woodland_shrine",
+      "name": "Woodland Stone Shrine",
+      "districtId": "park",
+      "pos": { "x": 50, "z": 156 },
+      "radius": 10,
+      "rewardCash": 25,
+      "description": "A mossy clearing ringed by cedars where locals quietly leave wishes."
+    },
+    {
+      "id": "storm_culvert",
+      "name": "Old Storm Culvert",
+      "districtId": "hidden_wilds",
+      "pos": { "x": -150, "z": -172 },
+      "radius": 10,
+      "rewardCash": 30,
+      "description": "A brick archway beneath the perimeter embankment tagged with decade-old initials."
+    }
+  ],
+  "jobStations": [
+    {
+      "id": "station_market_job",
+      "jobId": "job_market",
+      "districtId": "market",
+      "startPos": { "x": 96, "z": 24 },
+      "targetPos": { "x": -6, "z": 48 },
+      "label": "Deliver Market Crate to Diner"
+    },
+    {
+      "id": "station_diner_job",
+      "jobId": "job_diner",
+      "districtId": "diner_block",
+      "startPos": { "x": -12, "z": 54 },
+      "targetPos": { "x": -22, "z": 36 },
+      "label": "Run Diner Orders"
+    },
+    {
+      "id": "station_clinic_job",
+      "jobId": "job_clinic",
+      "districtId": "clinic_district",
+      "startPos": { "x": 98, "z": -92 },
+      "targetPos": { "x": -96, "z": 110 },
+      "label": "Deliver Clinic Supplies"
+    },
+    {
+      "id": "station_farm_job",
+      "jobId": "job_farm",
+      "districtId": "village",
+      "startPos": { "x": 128, "z": 124 },
+      "targetPos": { "x": 106, "z": 22 },
+      "label": "Haul Farm Produce to Market"
+    }
+  ],
+  "garageSpot": { "x": 24, "z": 23 },
+  "parkCenter": { "x": 12, "z": 104 },
+  "anchors": {
+    "player_porch": { "districtId": "residential", "buildingId": null, "pos": { "x": -96, "y": 0, "z": 112 } },
+    "clinic_entrance": { "districtId": "clinic_district", "buildingId": "alderbrook_clinic", "pos": { "x": 106, "y": 0, "z": -94 } },
+    "police_entrance": { "districtId": "police_block", "buildingId": "police_station", "pos": { "x": -102, "y": 0, "z": -92 } },
+    "market_square": { "districtId": "market", "buildingId": null, "pos": { "x": 106, "y": 0, "z": 18 } },
+    "diner_front": { "districtId": "diner_block", "buildingId": "alder_diner", "pos": { "x": -16, "y": 0, "z": 54 } },
+    "park_fountain": { "districtId": "park", "buildingId": null, "pos": { "x": 4, "y": 0, "z": 98 } },
+    "college_quad": { "districtId": "campus", "buildingId": "college_hall", "pos": { "x": -118, "y": 0, "z": -18 } },
+    "office_plaza": { "districtId": "offices", "buildingId": "office_tower", "pos": { "x": 6, "y": 0, "z": -102 } },
+    "farm_yard": { "districtId": "village", "buildingId": "farm_barn", "pos": { "x": 126, "y": 0, "z": 122 } }
+  },
+  "parkedVehicles": [
+    { "id": "veh_player_sedan", "archetypeId": "alder_sedan", "owned": true, "x": -84, "z": 114, "rotY": 3.14159, "color": "#2f5d62" },
+    { "id": "veh_pickup", "archetypeId": "ridge_pickup", "owned": false, "x": 126, "z": 112, "rotY": 1.5708, "color": "#7f332c" },
+    { "id": "veh_compact", "archetypeId": "city_compact", "owned": false, "x": 34, "z": 24, "rotY": 0, "color": "#d4a336" },
+    { "id": "veh_cruiser", "archetypeId": "alder_sedan", "owned": false, "x": -116, "z": -92, "rotY": 1.5708, "color": "#1d2d44" }
+  ]
+}

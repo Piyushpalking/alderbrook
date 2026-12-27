@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://alderbrook.local/save-schema.json",
+  "title": "Alderbrook Save Snapshot",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "savedAtIso",
+    "seed",
+    "clock",
+    "weather",
+    "player",
+    "npcs",
+    "incidents",
+    "gossipLog",
+    "story",
+    "discoveries",
+    "vehicles",
+    "settings"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string", "const": "1.0.0" },
+    "savedAtIso": { "type": "string" },
+    "slotId": { "type": "string" },
+    "seed": { "type": "integer" },
+    "clock": {
+      "type": "object",
+      "required": ["day", "hour", "minute", "totalMinutes"],
+      "properties": {
+        "day": { "type": "integer", "minimum": 1 },
+        "hour": { "type": "integer", "minimum": 0, "maximum": 23 },
+        "minute": { "type": "number", "minimum": 0, "maximum": 60 },
+        "totalMinutes": { "type": "number", "minimum": 0 }
+      }
+    },
+    "weather": {
+      "type": "object",
+      "required": ["kind", "intensity", "targetKind", "transition", "nextChangeAt"],
+      "properties": {
+        "kind": { "type": "string", "enum": ["clear", "cloudy", "fog", "rain", "storm"] },
+        "intensity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "targetKind": { "type": "string", "enum": ["clear", "cloudy", "fog", "rain", "storm"] },
+        "transition": { "type": "number", "minimum": 0, "maximum": 1 },
+        "nextChangeAt": { "type": "number" }
+      }
+    },
+    "player": {
+      "type": "object",
+      "required": [
+        "name",
+        "location",
+        "vitals",
+        "cash",
+        "finesOwed",
+        "inventory",
+        "skills",
+        "appearance",
+        "homeUpgrades"
+      ],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "location": {
+          "type": "object",
+          "required": ["districtId", "buildingId", "anchorId", "localPos", "rotY"],
+          "properties": {
+            "districtId": { "type": "string" },
+            "buildingId": { "type": ["string", "null"] },
+            "anchorId": { "type": ["string", "null"] },
+            "localPos": {
+              "type": "object",
+              "required": ["x", "y", "z"],
+              "properties": {
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "z": { "type": "number" }
+              }
+            },
+            "rotY": { "type": "number" }
+          }
+        },
+        "inVehicleId": { "type": ["string", "null"] },
+        "vitals": {
+          "type": "object",
+          "required": ["health", "stamina", "hunger", "thirst", "energy"],
+          "properties": {
+            "health": { "type": "number", "minimum": 0, "maximum": 100 },
+            "stamina": { "type": "number", "minimum": 0, "maximum": 100 },
+            "hunger": { "type": "number", "minimum": 0, "maximum": 100 },
+            "thirst": { "type": "number", "minimum": 0, "maximum": 100 },
+            "energy": { "type": "number", "minimum": 0, "maximum": 100 }
+          }
+        },
+        "cash": { "type": "number" },
+        "finesOwed": { "type": "number", "minimum": 0 },
+        "inventory": { "type": "object" },
+        "skills": { "type": "object" },
+        "appearance": { "type": "object" },
+        "homeUpgrades": { "type": "array", "items": { "type": "string" } },
+        "activeJob": { "type": ["object", "null"] }
+      }
+    },
+    "npcs": { "type": "object" },
+    "incidents": { "type": "array" },
+    "gossipLog": { "type": "array" },
+    "story": {
+      "type": "object",
+      "required": ["flags", "arcs", "ended", "endingId"],
+      "properties": {
+        "flags": { "type": "object" },
+        "arcs": { "type": "object" },
+        "ended": { "type": "boolean" },
+        "endingId": { "type": ["string", "null"] }
+      }
+    },
+    "discoveries": {
+      "type": "object",
+      "required": ["locations", "metNpcIds", "knownSecrets", "knownRumors"],
+      "properties": {
+        "locations": { "type": "array", "items": { "type": "string" } },
+        "metNpcIds": { "type": "array", "items": { "type": "string" } },
+        "knownSecrets": { "type": "array", "items": { "type": "string" } },
+        "knownRumors": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "vehicles": { "type": "array" },
+    "settings": { "type": "object" }
+  }
+}
