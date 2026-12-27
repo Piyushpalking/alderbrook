@@ -231,4 +231,45 @@ describe('Alderbrook Living-World Simulation Core', () => {
     expect(engine.state.story.ended).toBe(true);
     expect(engine.state.story.endingId).toBe('truth_above_all');
   });
+
+  it('triggers proactive confrontation for bold grudging NPCs and resolves via restitution', () => {
+    const engine = new SimulationEngine(DATA);
+    // Victor is bold (0.86) and vindictive (0.90)
+    recordIncident(DATA, engine.state, {
+      type: 'punch',
+      actorId: 'player',
+      targetId: 'victor',
+      locationId: 'offices',
+      severity: 65,
+      witnessIds: [],
+    });
+    engine.state.player.location.buildingId = null;
+    engine.state.player.inVehicleId = null;
+    engine.state.player.location.localPos = { x: engine.state.npcs.victor.pos.x + 2, y: 0, z: engine.state.npcs.victor.pos.z };
+    engine.state.player.cash = 100;
+
+    engine.tick(0.05);
+    expect(engine.state.pendingConfrontationNpcId).toBe('victor');
+
+    const dlg = engine.getDialogue('victor');
+    const restChoice = dlg?.choices.find((c) => c.kind === 'restitution');
+    expect(restChoice).toBeDefined();
+    engine.chooseDialogue('victor', restChoice!);
+    expect(engine.state.player.cash).toBe(65);
+    expect(engine.state.npcs.victor.memories.every((m) => m.resolved)).toBe(true);
+  });
+
+  it('generates autonomous NPC-to-NPC events and resolves random world events', () => {
+    const engine = new SimulationEngine(DATA);
+    // Force random world event
+    engine.state.nextEventAtMin = 0;
+    engine.state.lastOffscreenTickMin = 0;
+    engine.tick(0.05);
+    expect(engine.state.activeWorldEvent).not.toBeNull();
+    const firstChoice = engine.state.activeWorldEvent!.choices[0].id;
+    const reply = engine.resolveWorldEvent(firstChoice);
+    expect(reply.length).toBeGreaterThan(5);
+    expect(engine.state.activeWorldEvent).toBeNull();
+    expect((engine.state.worldLog ?? []).length).toBeGreaterThan(0);
+  });
 });

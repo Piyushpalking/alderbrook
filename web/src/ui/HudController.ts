@@ -168,6 +168,9 @@ export class HudController {
     const s = this.sim.state.settings;
     this.touchControls.classList.toggle('left-handed', s.leftHanded);
     this.touchControls.style.opacity = String(s.controlOpacity);
+    this.joystickZone.style.transform = `scale(${s.controlScale})`;
+    const az = this.touchControls.querySelector('.actions-zone') as HTMLElement | null;
+    if (az) az.style.transform = `scale(${s.controlScale})`;
   }
 
   private bindInputs(look: HTMLElement, hud: HTMLElement): void {
@@ -314,13 +317,23 @@ export class HudController {
     const wIcon = s.weather.targetKind === 'storm' ? '⛈' : s.weather.targetKind === 'rain' ? '🌧' : s.weather.targetKind === 'fog' ? '🌫' : s.weather.targetKind === 'cloudy' ? '☁' : '☀';
     this.clockEl.textContent = `${wIcon} ${formatClock(s.clock)}`;
     const distName = this.sim.data.world.districts.find((d) => d.id === s.player.location.districtId)?.name ?? 'Alderbrook';
-    this.districtEl.textContent = s.player.location.buildingId ? 'Indoors' : distName;
+    const kmh = Math.round(Math.abs(this.world.vehicleSpeed) * 3.6);
+    this.districtEl.textContent = s.player.inVehicleId
+      ? `${distName} · ${kmh} km/h`
+      : s.player.location.buildingId ? 'Indoors' : distName;
     this.cashEl.textContent = `$${Math.floor(s.player.cash)}`;
     this.fineEl.textContent = s.player.finesOwed > 0 ? `Fine $${s.player.finesOwed}` : '';
 
     (['health', 'stamina', 'hunger', 'thirst', 'energy'] as const).forEach((k) => {
       this.bars[k].style.width = `${Math.round(s.player.vitals[k])}%`;
     });
+
+    // Proactive NPC confrontation triggers dialogue automatically
+    if (s.pendingConfrontationNpcId && !this.modalOpen) {
+      const cId = s.pendingConfrontationNpcId;
+      s.pendingConfrontationNpcId = null;
+      this.openDialogueModal(cId);
+    }
 
     // Driving vs Walking controls toggle
     const driving = Boolean(s.player.inVehicleId);
@@ -342,12 +355,21 @@ export class HudController {
       this.lastInteractLabel = '';
     }
 
-    // Active job banner
-    if (s.player.activeJob) {
+    // Active job or clickable random world event banner
+    if (s.activeWorldEvent) {
       this.jobBanner.style.display = 'block';
+      this.jobBanner.style.pointerEvents = 'auto';
+      this.jobBanner.style.cursor = 'pointer';
+      this.jobBanner.textContent = `✦ Event: ${s.activeWorldEvent.title} (Tap)`;
+      this.jobBanner.onclick = () => this.openWorldEventModal();
+    } else if (s.player.activeJob) {
+      this.jobBanner.style.display = 'block';
+      this.jobBanner.style.pointerEvents = 'none';
       this.jobBanner.textContent = `📦 ${s.player.activeJob.label}`;
+      this.jobBanner.onclick = null;
     } else {
       this.jobBanner.style.display = 'none';
+      this.jobBanner.onclick = null;
     }
 
     // Toast rendering
@@ -695,6 +717,30 @@ export class HudController {
     }));
   }
 
+  private openWorldEventModal(): void {
+    const ev = this.sim.state.activeWorldEvent;
+    if (!ev) return;
+    const card = this.showModal(`
+      <div class="modal-head"><div><h2>${ev.title}</h2><div class="modal-sub">Living World Event</div></div><button class="btn small" id="m-close">Later</button></div>
+      <div class="dialogue-box"><p style="margin:0">${ev.description}</p></div>
+      <div class="choice-list">
+        ${ev.choices.map((c) => `
+          <button class="choice-btn" data-ev="${c.id}">
+            <span>${c.label}</span>
+            ${c.hint ? `<small>${c.hint}</small>` : ''}
+          </button>
+        `).join('')}
+      </div>
+    `);
+    card.querySelector('#m-close')!.addEventListener('click', () => this.closeModal());
+    card.querySelectorAll('[data-ev]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const reply = this.sim.resolveWorldEvent((b as HTMLElement).dataset.ev!);
+        this.openSimpleModal(ev.title, reply);
+      });
+    });
+  }
+
   private openCustomizeModal(): void {
     const sw = this.sim.data.items.clothingSwatches;
     const ap = this.sim.state.player.appearance;
@@ -709,6 +755,8 @@ export class HudController {
       <div class="swatch-row">${sw.jacketColors.map((c) => `<div class="swatch ${ap.jacket === c ? 'selected' : ''}" style="background:${c}" data-k="jacket" data-v="${c}"></div>`).join('')}</div>
       <div style="font-size:12px">Shirt Color</div>
       <div class="swatch-row">${sw.shirtColors.map((c) => `<div class="swatch ${ap.shirt === c ? 'selected' : ''}" style="background:${c}" data-k="shirt" data-v="${c}"></div>`).join('')}</div>
+      <div style="font-size:12px">Pants Color</div>
+      <div class="swatch-row">${sw.pantsColors.map((c) => `<div class="swatch ${ap.pants === c ? 'selected' : ''}" style="background:${c}" data-k="pants" data-v="${c}"></div>`).join('')}</div>
     `);
     card.querySelector('#m-close')!.addEventListener('click', () => {
       const nameVal = (card.querySelector('#cust-name') as HTMLInputElement).value;
@@ -724,7 +772,7 @@ export class HudController {
     }));
   }
 
-  private openDossierModal(tab: 'people' | 'story' | 'gossip' | 'places' = 'people'): void {
+  private openDossierModal(tab: 'people' | 'story' | 'gossip' | 'log' | 'places' = 'people'): void {
     const s = this.sim.state;
     const inspector = s.settings.inspectorEnabled;
     const rep = computeTownReputation(s);
@@ -763,6 +811,11 @@ export class HudController {
         ? s.gossipLog.slice(-16).reverse().map((g) => `<div class="info-card"><p>${g.summary}</p><small style="color:#68b8d6">Credibility ${Math.round(g.credibility * 100)}%</small></div>`).join('')
         : s.discoveries.knownRumors.map((r) => `<div class="info-card"><p>${r}</p></div>`).join('');
       body = rumors ? `<div class="grid-cards">${rumors}</div>` : '<p class="modal-sub">No rumors heard yet. Ask residents for town rumors or enable Simulation Inspector in Settings.</p>';
+    } else if (tab === 'log') {
+      const logs = (s.worldLog ?? []).slice(-20).reverse();
+      body = logs.length === 0
+        ? '<p class="modal-sub">Life in Alderbrook is just beginning. Events, rivalries, and confrontations appear here.</p>'
+        : `<div class="grid-cards">${logs.map((l) => `<div class="info-card"><h4>Day ${l.day} · ${String(l.hour).padStart(2, '0')}:00</h4><p>${l.text}</p></div>`).join('')}</div>`;
     } else {
       body = `<div class="grid-cards">${this.sim.data.world.hiddenLocations.map((loc) => {
         const found = inspector || s.discoveries.locations.includes(loc.id);
@@ -779,13 +832,14 @@ export class HudController {
         <button class="tab-btn ${tab === 'people' ? 'active' : ''}" data-t="people">People (${s.discoveries.metNpcIds.length}/24)</button>
         <button class="tab-btn ${tab === 'story' ? 'active' : ''}" data-t="story">Story Arcs</button>
         <button class="tab-btn ${tab === 'gossip' ? 'active' : ''}" data-t="gossip">Rumors</button>
+        <button class="tab-btn ${tab === 'log' ? 'active' : ''}" data-t="log">Town Log</button>
         <button class="tab-btn ${tab === 'places' ? 'active' : ''}" data-t="places">Landmarks (${s.discoveries.locations.length}/4)</button>
       </div>
       ${body}
     `);
     card.querySelector('#m-close')!.addEventListener('click', () => this.closeModal());
     card.querySelectorAll('[data-t]').forEach((b) => b.addEventListener('click', () => {
-      this.openDossierModal((b as HTMLElement).dataset.t as 'people' | 'story' | 'gossip' | 'places');
+      this.openDossierModal((b as HTMLElement).dataset.t as 'people' | 'story' | 'gossip' | 'log' | 'places');
     }));
   }
 
@@ -806,12 +860,17 @@ export class HudController {
         </select>
       </div>
       <div class="setting-row"><span>Master Volume (${Math.round(s.masterVolume * 100)}%)</span><input id="set-vol" type="range" min="0" max="1" step="0.05" value="${s.masterVolume}" /></div>
+      <div class="setting-row"><span>Touch Scale (${Math.round(s.controlScale * 100)}%)</span><input id="set-sc" type="range" min="0.75" max="1.25" step="0.05" value="${s.controlScale}" /></div>
       <div class="setting-row"><span>Touch Opacity (${Math.round(s.controlOpacity * 100)}%)</span><input id="set-op" type="range" min="0.3" max="1" step="0.05" value="${s.controlOpacity}" /></div>
       <div class="setting-row"><span>Left-Handed Controls</span><input id="set-lh" type="checkbox" ${s.leftHanded ? 'checked' : ''} /></div>
       <div class="setting-row"><span>Simulation Inspector (show all AI state)</span><input id="set-insp" type="checkbox" ${s.inspectorEnabled ? 'checked' : ''} /></div>
-      <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-        <button class="btn small primary" id="s-save1">Save Slot 1</button>
-        <button class="btn small" id="s-load1">Load Slot 1</button>
+      <div style="margin-top:14px;display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn small primary" data-save="slot_1">Save 1</button>
+        <button class="btn small primary" data-save="slot_2">Save 2</button>
+        <button class="btn small primary" data-save="slot_3">Save 3</button>
+        <button class="btn small" data-load="slot_1">Load 1</button>
+        <button class="btn small" data-load="slot_2">Load 2</button>
+        <button class="btn small" data-load="slot_3">Load 3</button>
         <button class="btn small" id="s-export">Export JSON</button>
         <button class="btn small" id="s-import">Import JSON</button>
         <button class="btn small" id="s-cust">Customize Player</button>
@@ -833,6 +892,10 @@ export class HudController {
       s.masterVolume = Number((e.target as HTMLInputElement).value);
       this.audio.setVolumes(s.masterVolume, s.musicVolume, s.sfxVolume);
     });
+    card.querySelector('#set-sc')!.addEventListener('input', (e) => {
+      s.controlScale = Number((e.target as HTMLInputElement).value);
+      this.applyControlSettings();
+    });
     card.querySelector('#set-op')!.addEventListener('input', (e) => {
       s.controlOpacity = Number((e.target as HTMLInputElement).value);
       this.applyControlSettings();
@@ -844,22 +907,24 @@ export class HudController {
     card.querySelector('#set-insp')!.addEventListener('change', (e) => {
       s.inspectorEnabled = (e.target as HTMLInputElement).checked;
     });
-    card.querySelector('#s-save1')!.addEventListener('click', () => {
-      const res = saveToLocalStorage(this.sim.state, 'slot_1');
-      backupSaveToFlutter('slot_1', res.json);
-      msg.textContent = res.ok ? 'Saved cleanly to Slot 1!' : 'Storage full — copy Export JSON.';
-    });
-    card.querySelector('#s-load1')!.addEventListener('click', () => {
-      const res = loadFromLocalStorage('slot_1');
+    card.querySelectorAll('[data-save]').forEach((b) => b.addEventListener('click', () => {
+      const slot = (b as HTMLElement).dataset.save!;
+      const res = saveToLocalStorage(this.sim.state, slot);
+      backupSaveToFlutter(slot, res.json);
+      msg.textContent = res.ok ? `Saved cleanly to ${slot.replace('_', ' ')}!` : 'Storage full — copy Export JSON.';
+    }));
+    card.querySelectorAll('[data-load]').forEach((b) => b.addEventListener('click', () => {
+      const slot = (b as HTMLElement).dataset.load!;
+      const res = loadFromLocalStorage(slot);
       if (res.ok) {
         hydrateWorldFromSnapshot(this.sim.state, res.data);
         this.world.playerChar.applyLook(this.sim.state.player.appearance);
         this.applyControlSettings();
-        msg.textContent = 'Loaded Slot 1!';
+        msg.textContent = `Loaded ${slot.replace('_', ' ')}!`;
       } else {
         msg.textContent = res.error;
       }
-    });
+    }));
     card.querySelector('#s-export')!.addEventListener('click', () => {
       const json = JSON.stringify(serializeWorld(this.sim.state, 'export'));
       (card.querySelector('#json-box') as HTMLTextAreaElement).value = json;

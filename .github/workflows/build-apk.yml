@@ -1,0 +1,104 @@
+name: Build & Release Alderbrook APK
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate shared world schemas & Godot package
+        run: |
+          python3 tools/validate_shared.py
+          python3 tools/validate_godot.py
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Test & build WebGL2 3D game
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - name: Sync built web assets into Flutter wrapper
+        run: |
+          rm -rf mobile-flutter/assets/web
+          mkdir -p mobile-flutter/assets/web
+          cp -r web/dist/* mobile-flutter/assets/web/
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Test Flutter wrapper & build release APK
+        working-directory: mobile-flutter
+        run: |
+          flutter pub get
+          flutter test
+          flutter build apk --release
+
+      - name: Package APK and SHA-256 checksum
+        run: |
+          mkdir -p release
+          cp mobile-flutter/build/app/outputs/flutter-apk/app-release.apk release/alderbrook-v1.0.0.apk
+          cd release
+          sha256sum alderbrook-v1.0.0.apk > alderbrook-v1.0.0.apk.sha256
+          ls -lh
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: alderbrook-android-apk
+          path: |
+            release/alderbrook-v1.0.0.apk
+            release/alderbrook-v1.0.0.apk.sha256
+
+      - name: Publish GitHub Release v1.0.0
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: Alderbrook v1.0.0 — Living Open-World 3D (Android APK)
+          body: |
+            ## Alderbrook v1.0.0
+
+            Living, breathing open-world 3D mobile game with:
+            - **24 handcrafted citizens** with personalities, emotions, daily routines, memories, and credibility-decayed gossip propagation.
+            - **Proactive NPC confrontations**, restitution amends, autonomous NPC-to-NPC rival/friend events, and random town events.
+            - **12 districts, 22 buildings, 7 enterable interiors**, dynamic day/night & weather (clear/cloudy/fog/rain/storm), cycling traffic signals, drivable vehicles, transit bus loop, swimming, and 4 hidden landmarks.
+            - **4 branching story arcs** with soft calendar deadlines and **5 emergent endings**.
+            - **Player life sim** (vitals, jobs, shopping, home upgrades with live 3D props, character customization, 3 save slots + JSON export/import).
+            - **Offline Flutter Android wrapper** + **Godot 4.3+ AAA asset-ready project package**.
+
+            Download **`alderbrook-v1.0.0.apk`** below and install on Android (API 24+). Verify integrity with the attached `.sha256` file.
+          files: |
+            release/alderbrook-v1.0.0.apk
+            release/alderbrook-v1.0.0.apk.sha256
+          make_latest: "true"

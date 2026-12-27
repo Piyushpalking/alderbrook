@@ -490,6 +490,25 @@ export class WorldEngine {
       m.scale.set(s, s, 1);
     });
 
+    // Cycle traffic signals (Green 6s -> Yellow 2s -> Red 6s)
+    for (const sig of this.exterior.trafficSignals) {
+      const ph = (this.time + sig.phaseOffset) % 14;
+      sig.green.emissiveIntensity = ph < 6 ? 2.2 : 0;
+      sig.yellow.emissiveIntensity = ph >= 6 && ph < 8 ? 2.2 : 0;
+      sig.red.emissiveIntensity = ph >= 8 ? 2.2 : 0;
+    }
+
+    // Sync purchased home upgrades visually
+    const ups = this.sim.state.player.homeUpgrades;
+    this.exterior.porchLanterns.visible = ups.includes('upgrade_lights');
+    const homeInt = this.interiors.get('int_player_home');
+    if (homeInt) {
+      const plants = homeInt.group.getObjectByName('upgrade_plants');
+      const shelf = homeInt.group.getObjectByName('upgrade_bookshelf');
+      if (plants) plants.visible = ups.includes('upgrade_plants');
+      if (shelf) shelf.visible = ups.includes('upgrade_bookshelf');
+    }
+
     // Update active job beacon
     const aj = this.sim.state.player.activeJob;
     if (aj && !indoors) {

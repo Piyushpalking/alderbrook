@@ -13,6 +13,13 @@ import { stepNpcRoutines } from './routines';
 import { buildDialogueView } from './dialogue';
 import { applyStoryAction, checkStoryDeadlines } from './story';
 import { grantSkillXp, startJob, stepPlayerVitals } from './playerLife';
+import {
+  appendWorldLog,
+  checkProactiveConfrontation,
+  maybeSpawnWorldEvent,
+  resolveWorldEventChoice,
+  triggerAutonomousNpcEvent,
+} from './worldEvents';
 
 export class SimulationEngine {
   readonly data: GameDataBundle;
@@ -34,6 +41,7 @@ export class SimulationEngine {
     advanceWeather(this.state, deltaGameMin, this.rng);
     stepNpcRoutines(this.data, this.state, dt, deltaGameMin);
     stepPlayerVitals(this.data, this.state, deltaGameMin, Boolean(opts?.sprinting), Boolean(opts?.swimming));
+    checkProactiveConfrontation(this.data, this.state);
 
     // Check hidden location discovery
     if (!this.state.player.location.buildingId) {
@@ -45,6 +53,7 @@ export class SimulationEngine {
           this.state.discoveries.locations.push(h.id);
           this.state.player.cash += h.rewardCash;
           pushToast(this.state, 'discovery', `Discovered: ${h.name} (+$${h.rewardCash})`, h.description);
+          appendWorldLog(this.state, 'story', `Discovered hidden landmark: ${h.name}.`);
           if (h.storyClue) {
             this.state.story.flags[h.storyClue] = true;
             pushToast(stateSafe(this.state), 'story', 'Story Clue Found!', 'Bring the Boathouse Ledger to Claire, Hale, or Victor.');
@@ -58,7 +67,15 @@ export class SimulationEngine {
       this.state.lastOffscreenTickMin = this.state.clock.totalMinutes;
       runSocialGossipTick(this.data, this.state);
       checkStoryDeadlines(this.data, this.state);
+      maybeSpawnWorldEvent(this.state, this.rng);
+      if (this.rng() < 0.14) {
+        triggerAutonomousNpcEvent(this.data, this.state, this.rng);
+      }
     }
+  }
+
+  resolveWorldEvent(choiceId: string): string {
+    return resolveWorldEventChoice(this.data, this.state, choiceId);
   }
 
   getDialogue(npcId: string): DialogueView | null {
@@ -107,6 +124,26 @@ export class SimulationEngine {
         ? this.data.dialogue.memoryLines.apology_accepted
         : this.data.dialogue.memoryLines.apology_rejected;
       return { response: msg, reaction: r };
+    }
+
+    if (choice.kind === 'restitution') {
+      const cost = 35;
+      if (this.state.player.cash < cost) {
+        return { response: 'You don\'t have enough cash for that right now.' };
+      }
+      this.state.player.cash -= cost;
+      npc.cash += cost;
+      npc.playerRelation.grudge = clamp(npc.playerRelation.grudge - 45, 0, 100);
+      npc.playerRelation.affinity = clamp(npc.playerRelation.affinity + 18, -100, 100);
+      npc.playerRelation.trust = clamp(npc.playerRelation.trust + 12, 0, 100);
+      npc.emotions.anger = clamp(npc.emotions.anger - 40, 0, 100);
+      npc.actionState = 'idle';
+      for (const m of npc.memories) {
+        if (m.actorId === 'player' && !m.resolved) m.resolved = true;
+      }
+      appendWorldLog(this.state, 'social', `Paid $${cost} restitution to ${seed.name} to mend past conflict.`);
+      pushToast(this.state, 'memory', `Amends made with ${seed.name}`, `-$${cost} restitution cleared past tension.`);
+      return { response: `Fair enough. Stepping up like this says a lot—we're square.` };
     }
 
     if (choice.kind === 'gift' && choice.itemId) {

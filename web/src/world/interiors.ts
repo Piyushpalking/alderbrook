@@ -80,6 +80,29 @@ export function buildAllInteriors(world: WorldData, mats: MaterialLibrary): Map<
       rug.rotation.x = -Math.PI / 2;
       rug.position.set(0, 0.02, 0.4);
       group.add(bed, pillow, wardrobe, counter, rug);
+
+      // Visual home upgrades toggled by owned upgrade IDs
+      const plants = new THREE.Group();
+      plants.name = 'upgrade_plants';
+      [[-5.6, 2.8], [5.4, -0.6]].forEach(([px, pz]) => {
+        const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.24, 0.5, 10), new THREE.MeshStandardMaterial({ color: '#9c6644', roughness: 0.85 }));
+        pot.position.set(px, 0.25, pz);
+        const fern = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), mats.foliage);
+        fern.position.set(px, 0.82, pz);
+        plants.add(pot, fern);
+      });
+      plants.visible = false;
+      group.add(plants);
+
+      const bookshelf = new THREE.Group();
+      bookshelf.name = 'upgrade_bookshelf';
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(2.2, 2.2, 0.65), mats.woodPlank);
+      frame.position.set(0, 1.1, -5.2);
+      const books = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.42, 0.52), new THREE.MeshStandardMaterial({ color: '#7a3e48', roughness: 0.78 }));
+      books.position.set(0, 1.45, -5.05);
+      bookshelf.add(frame, books);
+      bookshelf.visible = false;
+      group.add(bookshelf);
     } else if (def.id === 'int_alder_diner') {
       const counter = new THREE.Mesh(new THREE.BoxGeometry(9.0, 1.05, 1.2), accentMat);
       counter.position.set(0, 0.52, -3.2);

@@ -71,6 +71,9 @@ export function buildDialogueView(
   if (unresolvedBad) {
     choices.push({ id: 'apologize', label: 'Apologize sincerely', kind: 'apologize', hint: 'Depends on personality & charisma' });
   }
+  if (npc.playerRelation.grudge >= 30 && state.player.cash >= 35) {
+    choices.push({ id: 'restitution', label: 'Offer $35 restitution to make amends', kind: 'restitution', hint: 'Strongly lowers grudge & resolves conflict' });
+  }
 
   choices.push({ id: 'chat', label: 'Chat & catch up', kind: 'chat' });
   choices.push({ id: 'rumor', label: 'Ask about town rumors', kind: 'rumor' });

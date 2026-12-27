@@ -549,12 +549,36 @@ export interface ReactionResult {
 export interface DialogueChoice {
   id: string;
   label: string;
-  kind: 'chat' | 'rumor' | 'apologize' | 'gift' | 'help' | 'insult' | 'threaten' | 'story' | 'job' | 'shop' | 'leave';
+  kind: 'chat' | 'rumor' | 'apologize' | 'restitution' | 'gift' | 'help' | 'insult' | 'threaten' | 'story' | 'job' | 'shop' | 'leave';
   itemId?: string;
   storyAction?: string;
   jobId?: string;
   disabled?: boolean;
   hint?: string;
+}
+
+export interface WorldEventChoice {
+  id: string;
+  label: string;
+  hint?: string;
+}
+
+export interface ActiveWorldEvent {
+  id: string;
+  kind: 'lost_wallet' | 'clinic_drive' | 'market_boom' | 'rival_argument' | 'lantern_evening';
+  title: string;
+  description: string;
+  npcId: string;
+  createdAtMin: number;
+  choices: WorldEventChoice[];
+}
+
+export interface WorldLogEntry {
+  id: string;
+  day: number;
+  hour: number;
+  kind: 'social' | 'event' | 'confrontation' | 'law' | 'story';
+  text: string;
 }
 
 export interface DialogueView {
@@ -604,4 +628,9 @@ export interface WorldState {
   toasts: SimToast[];
   nextIdCounter: number;
   lastOffscreenTickMin: number;
+  worldLog?: WorldLogEntry[];
+  activeWorldEvent?: ActiveWorldEvent | null;
+  nextEventAtMin?: number;
+  pendingConfrontationNpcId?: string | null;
+  lastConfrontationAtMin?: Record<string, number>;
 }

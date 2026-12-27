@@ -7,12 +7,21 @@ export interface ColliderBox {
   buildingId: string;
 }
 
+export interface TrafficSignal {
+  red: THREE.MeshStandardMaterial;
+  yellow: THREE.MeshStandardMaterial;
+  green: THREE.MeshStandardMaterial;
+  phaseOffset: number;
+}
+
 export interface BuiltWorld {
   root: THREE.Group;
   colliders: ColliderBox[];
   waterMeshes: THREE.Mesh[];
   lampLights: THREE.PointLight[];
   doorMarkers: Map<string, THREE.Mesh>;
+  trafficSignals: TrafficSignal[];
+  porchLanterns: THREE.Group;
 }
 
 export function buildExteriorWorld(world: WorldData, mats: MaterialLibrary): BuiltWorld {
@@ -21,6 +30,7 @@ export function buildExteriorWorld(world: WorldData, mats: MaterialLibrary): Bui
   const waterMeshes: THREE.Mesh[] = [];
   const lampLights: THREE.PointLight[] = [];
   const doorMarkers = new Map<string, THREE.Mesh>();
+  const trafficSignals: TrafficSignal[] = [];
 
   // Valley terrain plane with gentle surrounding hills ring
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(world.size + 240, world.size + 240, 1, 1), mats.grass);
@@ -68,6 +78,62 @@ export function buildExteriorWorld(world: WorldData, mats: MaterialLibrary): Bui
   spire.position.set(4, 1.4, 98);
   spire.castShadow = true;
   root.add(spire);
+
+  // Colorful Central Park flowerbeds
+  const flowerColors = ['#e76f51', '#f4a261', '#e9c46a', '#d978a8', '#8ecae6'];
+  [[-6, 90], [14, 90], [-4, 108], [14, 108]].forEach(([fx, fz], fi) => {
+    const bed = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.22, 1.8), mats.dirt);
+    bed.position.set(fx, 0.11, fz);
+    root.add(bed);
+    for (let k = -2; k <= 2; k += 1) {
+      const bloom = new THREE.Mesh(
+        new THREE.DodecahedronGeometry(0.34, 0),
+        new THREE.MeshStandardMaterial({ color: flowerColors[(fi + k + 5) % flowerColors.length], roughness: 0.85 })
+      );
+      bloom.position.set(fx + k * 0.92, 0.34, fz + ((k % 2) * 0.25 - 0.12));
+      root.add(bloom);
+    }
+  });
+
+  // Crosswalk zebra stripes & cycling traffic signals at central intersections
+  [[-56, 0], [64, 0], [-56, 70], [64, 70], [-56, -70], [64, -70]].forEach(([ix, iz], iIdx) => {
+    for (let s = -4; s <= 4; s += 1.6) {
+      const z1 = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.098, 2.6), mats.whitePaint);
+      z1.position.set(ix + s, 0.049, iz + 8.6);
+      const z2 = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.098, 0.75), mats.whitePaint);
+      z2.position.set(ix + 8.6, 0.049, iz + s);
+      root.add(z1, z2);
+    }
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.11, 5.4, 8), mats.metalDark);
+    post.position.set(ix + 8.2, 2.7, iz + 8.2);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.35, 0.45), mats.metalDark);
+    box.position.set(ix + 8.2, 5.1, iz + 8.2);
+    const red = new THREE.MeshStandardMaterial({ color: '#451212', emissive: '#ff2b2b', emissiveIntensity: 0 });
+    const yellow = new THREE.MeshStandardMaterial({ color: '#453b12', emissive: '#ffcc2b', emissiveIntensity: 0 });
+    const green = new THREE.MeshStandardMaterial({ color: '#124520', emissive: '#2be06a', emissiveIntensity: 0 });
+    const lR = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), red);
+    lR.position.set(ix + 8.2, 5.48, iz + 8.42);
+    const lY = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), yellow);
+    lY.position.set(ix + 8.2, 5.1, iz + 8.42);
+    const lG = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), green);
+    lG.position.set(ix + 8.2, 4.72, iz + 8.42);
+    root.add(post, box, lR, lY, lG);
+    trafficSignals.push({ red, yellow, green, phaseOffset: iIdx * 4.5 });
+  });
+
+  // Optional warm porch lanterns for Player Cottage (upgrade_lights)
+  const porchLanterns = new THREE.Group();
+  [-3.2, 3.2].forEach((lx) => {
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 1.9, 8), mats.metalDark);
+    post.position.set(-96 + lx, 0.95, 114.6);
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), mats.windowNight);
+    bulb.position.set(-96 + lx, 2.0, 114.6);
+    const pl = new THREE.PointLight('#ffce7a', 10, 14, 1.6);
+    pl.position.set(-96 + lx, 2.0, 114.6);
+    porchLanterns.add(post, bulb, pl);
+  });
+  porchLanterns.visible = false;
+  root.add(porchLanterns);
 
   // Market Square cobblestone apron
   const marketApron = new THREE.Mesh(new THREE.PlaneGeometry(54, 42), mats.sidewalk);
@@ -299,7 +365,7 @@ export function buildExteriorWorld(world: WorldData, mats: MaterialLibrary): Bui
   rail.position.set(135.5, 0.9, 102);
   root.add(rail);
 
-  return { root, colliders, waterMeshes, lampLights, doorMarkers };
+  return { root, colliders, waterMeshes, lampLights, doorMarkers, trafficSignals, porchLanterns };
 }
 
 function buildTree(mats: MaterialLibrary, isPine: boolean, scale: number): THREE.Group {
