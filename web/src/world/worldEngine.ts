@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import type { GraphicsPreset, SimulationEngine } from '../sim/engine_types_helper';
-import type { GameDataBundle, WeatherKind } from '../sim/types';
+import type { SimulationEngine } from '../sim/engine';
+import type { GameDataBundle, GraphicsPreset, WeatherKind } from '../sim/types';
 import { clamp, dist2D } from '../sim/rng';
 import { dominantMood, pushToast } from '../sim/worldState';
 import { recordIncident } from '../sim/incidents';
