@@ -1,0 +1,26 @@
+; Engine configuration file.
+; Alderbrook — Living Open-World 3D (Godot 4.3+ AAA Asset-Ready Package)
+config_version=5
+
+[application]
+config/name="Alderbrook"
+config/description="Living open-world 3D mobile game with persistent NPC memories, gossip, relationships, weather, and branching story."
+run/main_scene="res://scenes/MainWorld.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+
+[autoload]
+GameState="*res://scripts/core/GameState.gd"
+SaveManager="*res://scripts/persistence/SaveManager.gd"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/handheld/orientation=0
+
+[input_devices]
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+renderer/rendering_method="mobile"
+anti_aliasing/quality/msaa_3d=2
+environment/defaults/default_clear_color=Color(0.45, 0.65, 0.82, 1)
