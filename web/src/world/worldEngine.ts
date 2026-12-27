@@ -70,8 +70,8 @@ export class WorldEngine {
   readonly data: GameDataBundle;
   readonly cb: EngineCallbacks;
 
-  camYaw = Math.PI;
-  camPitch = 0.28;
+  camYaw = 0;
+  camPitch = 0.24;
   playerVelY = 0;
   vehicleSpeed = 0;
   swimming = false;

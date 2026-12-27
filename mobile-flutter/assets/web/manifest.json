@@ -1,0 +1,10 @@
+{
+  "name": "Alderbrook — Living Open-World 3D",
+  "short_name": "Alderbrook",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0e1620",
+  "theme_color": "#0e1620",
+  "description": "A living, breathing open-world 3D mobile game with persistent NPC memories, relationships, gossip, weather, and branching story."
+}
